@@ -7,19 +7,19 @@ interface HomeProps {
 export default function Home({ onNavigate }: HomeProps) {
   const features = [
     {
-      icon: <MessageCircle className="w-8 h-8 text-teal-600" />,
+      icon: <MessageCircle className="w-7 h-7 text-gray-600" />,
       title: "Today's Meditation",
       description: "Short daily reflection to slow down and reset",
       action: 'meditation',
     },
     {
-      icon: <Calendar className="w-8 h-8 text-teal-600" />,
+      icon: <Calendar className="w-7 h-7 text-gray-600" />,
       title: 'Events (Online & Offline)',
       description: 'Community discussions, talks, and workshops',
       action: 'events',
     },
     {
-      icon: <Heart className="w-8 h-8 text-teal-600" />,
+      icon: <Heart className="w-7 h-7 text-gray-600" />,
       title: 'Support Kaal AI',
       description: 'Help keep the platform accessible for everyone',
       action: 'donate',
@@ -27,37 +27,37 @@ export default function Home({ onNavigate }: HomeProps) {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-        <div className="text-center mb-16 sm:mb-20">
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-4 sm:mb-6">
+    <div className="min-h-screen bg-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-32">
+        <div className="text-center mb-20 sm:mb-32">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-light text-gray-900 mb-6 tracking-tight">
             Your AI Companion for Clarity
           </h1>
-          <p className="text-lg sm:text-xl text-gray-600 mb-8 sm:mb-10 max-w-3xl mx-auto px-4">
+          <p className="text-lg text-gray-500 mb-12 max-w-2xl mx-auto leading-relaxed">
             Thoughtful conversations designed to help you reflect and move forward.
           </p>
           <button
             onClick={() => onNavigate('chat')}
-            className="inline-flex items-center px-8 py-4 text-base sm:text-lg font-medium text-white bg-teal-600 hover:bg-teal-700 rounded-lg transition-colors shadow-lg hover:shadow-xl"
+            className="inline-flex items-center px-8 py-4 text-base font-medium text-white bg-gray-900 hover:bg-gray-800 rounded-lg transition-colors"
           >
-            Talk with AI
+            Start a Conversation
           </button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
           {features.map((feature, index) => (
             <button
               key={index}
               onClick={() => onNavigate(feature.action)}
-              className="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 text-left group border border-gray-100"
+              className="bg-gray-50 p-8 rounded-lg hover:bg-gray-100 transition-colors text-left group border border-gray-100"
             >
-              <div className="mb-4 transform group-hover:scale-110 transition-transform">
+              <div className="mb-4 opacity-60 group-hover:opacity-100 transition-opacity">
                 {feature.icon}
               </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-2 group-hover:text-teal-600 transition-colors">
+              <h3 className="text-lg font-medium text-gray-900 mb-2">
                 {feature.title}
               </h3>
-              <p className="text-gray-600 leading-relaxed">{feature.description}</p>
+              <p className="text-gray-600 leading-relaxed text-sm">{feature.description}</p>
             </button>
           ))}
         </div>

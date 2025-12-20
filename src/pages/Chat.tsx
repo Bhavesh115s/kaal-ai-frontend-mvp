@@ -67,75 +67,72 @@ Remember, clarity often comes not from having all the answers, but from being pr
   };
 
   return (
-    <div className="flex flex-col h-screen bg-gray-50">
-      <div className="flex-1 overflow-y-auto px-4 py-6 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mx-auto">
+    <div className="flex flex-col h-screen bg-white">
+      <div className="flex-1 overflow-y-auto px-4 py-8 sm:px-6 lg:px-8">
+        <div className="max-w-2xl mx-auto">
           {messages.length === 0 && (
-            <div className="text-center py-12 sm:py-20">
-              <h2 className="text-2xl sm:text-3xl font-semibold text-gray-900 mb-3">
-                Welcome to Kaal AI
+            <div className="text-center py-20 sm:py-32">
+              <h2 className="text-2xl sm:text-3xl font-light text-gray-900 mb-4 tracking-tight">
+                I'm here to listen
               </h2>
-              <p className="text-gray-600 text-base sm:text-lg">
-                Share what's on your mind. I'm here to listen and reflect with you.
+              <p className="text-gray-500 text-base leading-relaxed max-w-md mx-auto">
+                Share whatever is on your mind. There's no rush, no judgment.
               </p>
             </div>
           )}
 
-          {messages.map((message) => (
-            <div
-              key={message.id}
-              className={`mb-6 flex ${
-                message.role === 'user' ? 'justify-end' : 'justify-start'
-              }`}
-            >
-              {message.role === 'assistant' ? (
-                <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-4 sm:p-6 max-w-full sm:max-w-2xl">
-                  <div className="flex items-start space-x-3">
-                    <div className="flex-shrink-0 w-8 h-8 bg-teal-100 rounded-full flex items-center justify-center text-teal-600 font-semibold text-sm">
-                      AI
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <p className="text-gray-800 leading-relaxed whitespace-pre-line break-words">
-                        {message.content}
-                      </p>
+          <div className="space-y-8">
+            {messages.map((message) => (
+              <div key={message.id}>
+                {message.role === 'user' ? (
+                  <div className="flex justify-end">
+                    <div className="bg-gray-100 rounded-lg px-5 py-3 max-w-lg">
+                      <p className="text-gray-900 leading-relaxed">{message.content}</p>
                     </div>
                   </div>
-                </div>
-              ) : (
-                <div className="bg-gray-900 text-white rounded-2xl px-4 py-3 sm:px-5 sm:py-4 max-w-full sm:max-w-xl break-words">
-                  <p className="leading-relaxed">{message.content}</p>
-                </div>
-              )}
-            </div>
-          ))}
+                ) : (
+                  <div className="flex justify-start">
+                    <div className="max-w-xl">
+                      <div className="text-xs font-medium text-gray-400 mb-3 tracking-wide">
+                        KAAL AI
+                      </div>
+                      <div className="prose prose-sm max-w-none">
+                        <p className="text-gray-700 leading-loose whitespace-pre-line">
+                          {message.content}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            ))}
 
-          {isLoading && (
-            <div className="mb-6 flex justify-start">
-              <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-4 sm:p-6 max-w-full sm:max-w-2xl">
-                <div className="flex items-center space-x-3">
-                  <div className="flex-shrink-0 w-8 h-8 bg-teal-100 rounded-full flex items-center justify-center text-teal-600 font-semibold text-sm">
-                    AI
+            {isLoading && (
+              <div className="flex justify-start">
+                <div className="max-w-xl">
+                  <div className="text-xs font-medium text-gray-400 mb-3 tracking-wide">
+                    KAAL AI
                   </div>
-                  <p className="text-gray-600 italic">Kaal AI is thinking…</p>
+                  <p className="text-gray-400 text-sm">Reflecting...</p>
                 </div>
               </div>
-            </div>
-          )}
+            )}
+          </div>
 
           <div ref={messagesEndRef} />
         </div>
       </div>
 
-      <div className="border-t border-gray-200 bg-white px-4 py-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mx-auto">
-          <div className="flex items-end space-x-2 sm:space-x-3">
+      <div className="border-t border-gray-100 bg-white px-4 py-6 sm:px-6 lg:px-8">
+        <div className="max-w-2xl mx-auto">
+          <div className="flex items-end gap-3">
             <textarea
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={handleKeyPress}
-              placeholder="Share what's on your mind…"
+              placeholder="What's on your mind?"
               rows={1}
-              className="flex-1 resize-none rounded-xl border border-gray-300 px-4 py-3 text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent text-base"
+              className="flex-1 resize-none rounded-lg border border-gray-200 px-4 py-3 text-gray-900 placeholder-gray-400 focus:outline-none focus:border-gray-300 text-base leading-relaxed transition-colors"
               style={{ minHeight: '48px', maxHeight: '200px' }}
               onInput={(e) => {
                 const target = e.target as HTMLTextAreaElement;
@@ -146,7 +143,7 @@ Remember, clarity often comes not from having all the answers, but from being pr
             <button
               onClick={handleSend}
               disabled={!input.trim() || isLoading}
-              className="flex-shrink-0 bg-teal-600 text-white p-3 rounded-xl hover:bg-teal-700 disabled:bg-gray-300 disabled:cursor-not-allowed transition-colors"
+              className="flex-shrink-0 bg-gray-900 text-white p-3 rounded-lg hover:bg-gray-800 disabled:bg-gray-200 disabled:cursor-not-allowed transition-colors"
             >
               <Send size={20} />
             </button>
